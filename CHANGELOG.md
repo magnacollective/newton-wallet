@@ -5,6 +5,48 @@ All notable changes to Newton Wallet will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2025-11-15
+
+### Added
+
+#### Auto-Update System
+- Automatic update checker integrated with GitHub releases
+- Manual update check button in Settings → About
+- Silent background checks every 24 hours
+- Direct download links to latest DMG releases
+- Semantic version comparison (1.0.0 vs 1.1.0 detection)
+- Update notifications with release notes
+
+#### Debug Console
+- Built-in debug console for troubleshooting without Xcode
+- Real-time log viewer with 5 severity levels (DEBUG, INFO, WARNING, ERROR, SUCCESS)
+- Log filtering by level and search
+- Auto-scroll toggle for live monitoring
+- Export logs to text file for bug reports
+- Stores last 1000 log entries
+- Color-coded log levels for quick scanning
+- Accessible via sidebar → Developer → Console
+
+#### Storage Management
+- Clear blockchain data button in Settings → Storage
+- One-click reset to genesis block (preserves wallet)
+- Confirmation dialog with warning message
+
+### Improved
+- Enhanced Settings → About page with version display
+- Better error handling and user feedback
+- Integrated logging throughout the app
+- GitHub links updated to magnacollective/newton-wallet
+
+### Technical
+- Added `UpdateManager` class for version checking
+- Added `ConsoleLogger` class for centralized logging
+- Added `ConsoleView` for log visualization
+- Connected logger to mining engine and core systems
+- Launch-time update checks (non-intrusive)
+
+---
+
 ## [1.0.0] - 2025-11-15
 
 ### Added - Initial Release 🎉

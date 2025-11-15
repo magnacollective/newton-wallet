@@ -903,6 +903,7 @@ struct PoolStatCard: View {
 
 struct StorageSettings: View {
     @EnvironmentObject var miningEngine: MiningEngine
+    @State private var showClearBlockchainAlert = false
 
     var body: some View {
         VStack(spacing: NewtonSpacing.lg) {
@@ -976,6 +977,38 @@ struct StorageSettings: View {
                             }
                         }
                     }
+
+                    Divider()
+
+                    // Clear Blockchain Data Button
+                    VStack(alignment: .leading, spacing: NewtonSpacing.sm) {
+                        HStack(spacing: NewtonSpacing.xs) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundStyle(NewtonColors.danger)
+                            Text("Danger Zone")
+                                .font(NewtonTypography.custom(NewtonTypography.body, weight: .bold))
+                                .foregroundStyle(NewtonColors.danger)
+                        }
+
+                        Text("Clear all blockchain data and reset to genesis block. Your wallet address will be preserved.")
+                            .font(NewtonTypography.custom(NewtonTypography.caption1, weight: .regular))
+                            .foregroundStyle(.secondary)
+
+                        Button {
+                            showClearBlockchainAlert = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "trash.fill")
+                                Text("Clear Blockchain Data")
+                                    .font(NewtonTypography.custom(NewtonTypography.body, weight: .semibold))
+                            }
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, NewtonSpacing.sm)
+                            .background(NewtonColors.danger, in: RoundedRectangle(cornerRadius: NewtonRadius.md))
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
 
@@ -1036,6 +1069,14 @@ struct StorageSettings: View {
         }
         .onAppear {
             miningEngine.updateStorageStats()
+        }
+        .alert("Clear Blockchain Data?", isPresented: $showClearBlockchainAlert) {
+            Button("Cancel", role: .cancel) { }
+            Button("Clear Data", role: .destructive) {
+                miningEngine.clearBlockchainData()
+            }
+        } message: {
+            Text("This will delete all blockchain data and reset to the genesis block. Your wallet address and keys will be preserved. This action cannot be undone.")
         }
     }
 
@@ -1208,6 +1249,8 @@ struct FeatureRow: View {
 // MARK: - About Settings
 
 struct AboutSettings: View {
+    @EnvironmentObject var updateManager: UpdateManager
+
     var body: some View {
         VStack(spacing: NewtonSpacing.xl) {
             VStack(spacing: NewtonSpacing.lg) {
@@ -1222,7 +1265,7 @@ struct AboutSettings: View {
                         .foregroundStyle(NewtonColors.primaryGradient)
                         .tracking(1)
 
-                    Text("Version 0.1.0 (Beta)")
+                    Text("Version \(updateManager.currentVersion)")
                         .font(NewtonTypography.custom(NewtonTypography.body, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
@@ -1241,10 +1284,79 @@ struct AboutSettings: View {
             .padding(NewtonSpacing.xl)
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: NewtonRadius.lg))
 
+            // Software Update
+            SettingsSection(icon: "arrow.down.circle.fill", title: "Software Update") {
+                VStack(spacing: NewtonSpacing.md) {
+                    if updateManager.updateAvailable {
+                        HStack(spacing: NewtonSpacing.xs) {
+                            Image(systemName: "exclamationmark.circle.fill")
+                                .foregroundStyle(NewtonColors.accent)
+                            Text("Update Available: v\(updateManager.latestVersion)")
+                                .font(NewtonTypography.custom(NewtonTypography.body, weight: .semibold))
+                                .foregroundStyle(NewtonColors.accent)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    } else if !updateManager.errorMessage.isEmpty {
+                        HStack(spacing: NewtonSpacing.xs) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(NewtonColors.accent)
+                            Text(updateManager.errorMessage)
+                                .font(NewtonTypography.custom(NewtonTypography.body, weight: .regular))
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    Button {
+                        updateManager.checkForUpdates(manual: true)
+                    } label: {
+                        HStack {
+                            if updateManager.isCheckingForUpdates {
+                                ProgressView()
+                                    .scaleEffect(0.7)
+                                    .frame(width: 16, height: 16)
+                                Text("Checking...")
+                                    .font(NewtonTypography.custom(NewtonTypography.body, weight: .semibold))
+                            } else {
+                                Image(systemName: "arrow.clockwise")
+                                Text("Check for Updates")
+                                    .font(NewtonTypography.custom(NewtonTypography.body, weight: .semibold))
+                            }
+                        }
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(NewtonSpacing.md)
+                        .background(
+                            updateManager.isCheckingForUpdates ? Color.gray : NewtonColors.primary,
+                            in: RoundedRectangle(cornerRadius: NewtonRadius.md)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(updateManager.isCheckingForUpdates)
+
+                    if updateManager.updateAvailable {
+                        Button {
+                            updateManager.downloadUpdate()
+                        } label: {
+                            HStack {
+                                Image(systemName: "arrow.down.circle.fill")
+                                Text("Download v\(updateManager.latestVersion)")
+                                    .font(NewtonTypography.custom(NewtonTypography.body, weight: .bold))
+                            }
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(NewtonSpacing.md)
+                            .background(NewtonColors.accent, in: RoundedRectangle(cornerRadius: NewtonRadius.md))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
             VStack(spacing: NewtonSpacing.md) {
-                LinkButton(title: "View on GitHub", icon: "link", url: "https://github.com")
-                LinkButton(title: "Documentation", icon: "book.fill", url: "https://github.com")
-                LinkButton(title: "Report an Issue", icon: "exclamationmark.bubble.fill", url: "https://github.com")
+                LinkButton(title: "View on GitHub", icon: "link", url: "https://github.com/magnacollective/newton-wallet")
+                LinkButton(title: "Documentation", icon: "book.fill", url: "https://github.com/magnacollective/newton-wallet#readme")
+                LinkButton(title: "Report an Issue", icon: "exclamationmark.bubble.fill", url: "https://github.com/magnacollective/newton-wallet/issues")
             }
 
             Text("© 2025 Newton Project")

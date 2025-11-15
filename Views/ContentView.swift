@@ -6,7 +6,7 @@ struct ContentView: View {
     @State private var selectedTab: Tab = .dashboard
 
     enum Tab {
-        case dashboard, wallet, blockchain, mining, poolHost, chat
+        case dashboard, wallet, blockchain, mining, poolHost, chat, console
     }
 
     var body: some View {
@@ -35,6 +35,11 @@ struct ContentView: View {
                 Section("Community") {
                     Label("Chat", systemImage: "bubble.left.and.bubble.right.fill")
                         .tag(Tab.chat)
+                }
+
+                Section("Developer") {
+                    Label("Console", systemImage: "terminal.fill")
+                        .tag(Tab.console)
                 }
 
                 Section("Stats") {
@@ -92,6 +97,9 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .chat:
                 ChatView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            case .console:
+                ConsoleView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
