@@ -1,0 +1,20 @@
+#!/bin/bash
+# Deploy discovery server update to diplomatic-growth instance
+
+echo "🚀 Deploying to diplomatic-growth..."
+echo ""
+echo "Run these commands in your terminal:"
+echo ""
+echo "cd ~/Desktop/NewtonWallet/cloud-deployment/discovery-server"
+echo ""
+echo "# Link to the correct service (if not already linked)"
+echo "railway service"
+echo "# (Select 'diplomatic-growth' from the list)"
+echo ""
+echo "# Deploy the update"
+echo "railway up"
+echo ""
+echo "# Verify deployment"
+echo "curl https://diplomatic-growth-production.up.railway.app"
+echo ""
+echo "✅ Done! The IP filtering fix will be live."

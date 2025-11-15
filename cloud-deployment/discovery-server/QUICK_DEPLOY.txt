@@ -1,0 +1,18 @@
+🚀 QUICK DEPLOY - Copy and paste these commands:
+
+cd ~/Desktop/NewtonWallet/cloud-deployment/discovery-server
+
+railway init
+# Choose your workspace
+# Project name: newton-discovery
+
+railway up
+# Wait for deployment...
+
+railway domain
+# Save the URL that appears!
+
+# Test it:
+curl $(railway domain | tail -1)
+
+✅ DONE! Copy your Railway URL for the next step!

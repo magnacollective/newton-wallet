@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton Network - Live Status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulse 2s infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-subvalue {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .blocks-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .block-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .block-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .block-height {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .block-hash {
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .block-time {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            opacity: 0.8;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        .refresh-time {
+            text-align: right;
+            color: white;
+            opacity: 0.7;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Newton Network</h1>
+            <p class="subtitle">
+                <span class="status-indicator"></span>
+                <span id="network-status">Network Live</span>
+            </p>
+        </header>
+
+        <div class="refresh-time" id="last-update"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Block Height</div>
+                <div class="stat-value" id="block-height">-</div>
+                <div class="stat-subvalue" id="blocks-today">- blocks today</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Total Supply</div>
+                <div class="stat-value" id="total-supply">-</div>
+                <div class="stat-subvalue">/ 21,000,000 NEWT</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="supply-progress"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Network Hashrate</div>
+                <div class="stat-value" id="hashrate">-</div>
+                <div class="stat-subvalue">Estimated</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Latest Block</div>
+                <div class="stat-value" id="latest-block-time">-</div>
+                <div class="stat-subvalue" id="latest-block-hash">-</div>
+            </div>
+        </div>
+
+        <div class="blocks-section">
+            <h2 class="section-title">Recent Blocks</h2>
+            <div class="block-list" id="recent-blocks">
+                <div class="loading">Loading blocks...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Powered by Newton Blockchain | Running 24/7 on M1 MacBook</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Auto-refreshes every 10 seconds</p>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+
+        async function fetchNetworkStatus() {
+            try {
+                const response = await fetch(`${API_URL}/api/status`);
+                const data = await response.json();
+
+                if (data.status === 'online') {
+                    updateDashboard(data);
+                } else {
+                    showError(data.message || 'Network offline');
+                }
+            } catch (error) {
+                showError('Unable to connect to Newton node. Make sure the API server is running.');
+            }
+
+            // Update timestamp
+            const now = new Date();
+            document.getElementById('last-update').textContent =
+                `Last updated: ${now.toLocaleTimeString()}`;
+        }
+
+        async function fetchRecentBlocks() {
+            try {
+                const response = await fetch(`${API_URL}/api/blocks/recent`);
+                const data = await response.json();
+
+                if (data.blocks) {
+                    displayBlocks(data.blocks);
+                }
+            } catch (error) {
+                console.error('Error fetching blocks:', error);
+            }
+        }
+
+        async function fetchDetailedStats() {
+            try {
+                const response = await fetch(`${API_URL}/api/stats`);
+                const data = await response.json();
+
+                if (data.blocks_today !== undefined) {
+                    document.getElementById('blocks-today').textContent =
+                        `${data.blocks_today} blocks today`;
+                }
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+            }
+        }
+
+        function updateDashboard(data) {
+            document.getElementById('network-status').textContent = 'Network Live';
+            document.getElementById('block-height').textContent =
+                data.block_height.toLocaleString();
+
+            document.getElementById('total-supply').textContent =
+                data.total_supply.toLocaleString();
+
+            document.getElementById('hashrate').textContent = data.hashrate;
+
+            // Update supply progress bar
+            const supplyPercent = (data.total_supply / data.max_supply) * 100;
+            document.getElementById('supply-progress').style.width = `${supplyPercent}%`;
+
+            if (data.latest_block) {
+                document.getElementById('latest-block-time').textContent =
+                    data.latest_block.time_ago;
+                document.getElementById('latest-block-hash').textContent =
+                    data.latest_block.hash;
+            }
+        }
+
+        function displayBlocks(blocks) {
+            const container = document.getElementById('recent-blocks');
+
+            if (blocks.length === 0) {
+                container.innerHTML = '<div class="loading">No blocks mined yet. Start mining!</div>';
+                return;
+            }
+
+            container.innerHTML = blocks.map(block => `
+                <div class="block-item">
+                    <div class="block-height">#${block.height}</div>
+                    <div>
+                        <div class="block-hash">${block.hash}</div>
+                        <div style="font-size: 0.85em; color: #999; margin-top: 5px;">
+                            ${block.transactions} transaction${block.transactions !== 1 ? 's' : ''} ·
+                            Difficulty: ${block.difficulty.toLocaleString()}
+                        </div>
+                    </div>
+                    <div class="block-time">${block.time_ago}</div>
+                </div>
+            `).join('');
+        }
+
+        function showError(message) {
+            const container = document.querySelector('.stats-grid');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.textContent = `⚠️ ${message}`;
+            container.before(errorDiv);
+
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
+
+        // Initial load
+        fetchNetworkStatus();
+        fetchRecentBlocks();
+        fetchDetailedStats();
+
+        // Auto-refresh every 10 seconds
+        setInterval(() => {
+            fetchNetworkStatus();
+            fetchRecentBlocks();
+            fetchDetailedStats();
+        }, 10000);
+    </script>
+</body>
+</html>

@@ -6,6 +6,46 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F745B0882EC5B8F10027F9EC /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0862EC5B8F10027F9EC /* NotificationManager.swift */; };
+		F745B0892EC5B8F10027F9EC /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0872EC5B8F10027F9EC /* ThemeManager.swift */; };
+		F745B08B2EC5B9360027F9EC /* BlockExplorerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B08A2EC5B9360027F9EC /* BlockExplorerView.swift */; };
+		F745B08D2EC5BB5D0027F9EC /* Mempool.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B08C2EC5BB5D0027F9EC /* Mempool.swift */; };
+		F745B0932EC5C8F40027F9EC /* Script.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0902EC5C8F40027F9EC /* Script.swift */; };
+		F745B0942EC5C8F40027F9EC /* DNSSeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B08F2EC5C8F40027F9EC /* DNSSeeds.swift */; };
+		F745B0952EC5C8F40027F9EC /* UTXO.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0922EC5C8F40027F9EC /* UTXO.swift */; };
+		F745B0962EC5C8F40027F9EC /* Bech32.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B08E2EC5C8F40027F9EC /* Bech32.swift */; };
+		F745B0972EC5C8F40027F9EC /* SegWit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0912EC5C8F40027F9EC /* SegWit.swift */; };
+		F745B0992EC5CA690027F9EC /* PoolHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0982EC5CA690027F9EC /* PoolHostView.swift */; };
+		F745B09B2EC633140027F9EC /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B09A2EC633140027F9EC /* DesignSystem.swift */; };
+		F745B09D2EC637630027F9EC /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F745B09C2EC637630027F9EC /* Media.xcassets */; };
+		F745B09F2EC63ADB0027F9EC /* ChatManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B09E2EC63ADB0027F9EC /* ChatManager.swift */; };
+		F745B0A12EC63B390027F9EC /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0A02EC63B390027F9EC /* ChatView.swift */; };
+		F745B0A62EC8DF180027F9EC /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0A42EC8DF180027F9EC /* NetworkManager.swift */; };
+		F745B0A72EC8DF180027F9EC /* P2PService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0A52EC8DF180027F9EC /* P2PService.swift */; };
+		F745B0A82EC8DF180027F9EC /* CryptoManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0A32EC8DF180027F9EC /* CryptoManager.swift */; };
+		F745B0AA2EC8F8E30027F9EC /* PeerDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F745B0A92EC8F8E30027F9EC /* PeerDiscovery.swift */; };
+		F7A70E252EC5AB76003AA9AB /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E182EC5AB76003AA9AB /* Transaction.swift */; };
+		F7A70E272EC5AB76003AA9AB /* Block.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E142EC5AB76003AA9AB /* Block.swift */; };
+		F7A70E282EC5AB76003AA9AB /* Wallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E192EC5AB76003AA9AB /* Wallet.swift */; };
+		F7A70E292EC5AB76003AA9AB /* NewtonMiningModel_balanced.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E1B2EC5AB76003AA9AB /* NewtonMiningModel_balanced.mlmodel */; };
+		F7A70E2A2EC5AB76003AA9AB /* NewtonHash.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E1E2EC5AB76003AA9AB /* NewtonHash.swift */; };
+		F7A70E2B2EC5AB76003AA9AB /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E162EC5AB76003AA9AB /* Network.swift */; };
+		F7A70E2C2EC5AB76003AA9AB /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E172EC5AB76003AA9AB /* Storage.swift */; };
+		F7A70E2D2EC5AB76003AA9AB /* Miner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E1D2EC5AB76003AA9AB /* Miner.swift */; };
+		F7A70E2E2EC5AB76003AA9AB /* Blockchain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E152EC5AB76003AA9AB /* Blockchain.swift */; };
+		F7A70E302EC5AB86003AA9AB /* NewtonWalletApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E2F2EC5AB86003AA9AB /* NewtonWalletApp.swift */; };
+		F7A70E3C2EC5AB99003AA9AB /* MiningEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E312EC5AB99003AA9AB /* MiningEngine.swift */; };
+		F7A70E3D2EC5AB99003AA9AB /* MiningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E372EC5AB99003AA9AB /* MiningView.swift */; };
+		F7A70E3E2EC5AB99003AA9AB /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E3A2EC5AB99003AA9AB /* WalletView.swift */; };
+		F7A70E3F2EC5AB99003AA9AB /* NetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E382EC5AB99003AA9AB /* NetworkView.swift */; };
+		F7A70E402EC5AB99003AA9AB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E392EC5AB99003AA9AB /* SettingsView.swift */; };
+		F7A70E412EC5AB99003AA9AB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E352EC5AB99003AA9AB /* ContentView.swift */; };
+		F7A70E432EC5AB99003AA9AB /* WalletManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E322EC5AB99003AA9AB /* WalletManager.swift */; };
+		F7A70E442EC5AB99003AA9AB /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A70E362EC5AB99003AA9AB /* DashboardView.swift */; };
+		F7A70E462EC5AD00003AA9AB /* Crypto in Frameworks */ = {isa = PBXBuildFile; productRef = F7A70E472EC5AD00003AA9AB /* Crypto */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F7A70DE12EC59F16003AA9AB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,34 +64,54 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F745B0862EC5B8F10027F9EC /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		F745B0872EC5B8F10027F9EC /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		F745B08A2EC5B9360027F9EC /* BlockExplorerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockExplorerView.swift; sourceTree = "<group>"; };
+		F745B08C2EC5BB5D0027F9EC /* Mempool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mempool.swift; sourceTree = "<group>"; };
+		F745B08E2EC5C8F40027F9EC /* Bech32.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bech32.swift; sourceTree = "<group>"; };
+		F745B08F2EC5C8F40027F9EC /* DNSSeeds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DNSSeeds.swift; sourceTree = "<group>"; };
+		F745B0902EC5C8F40027F9EC /* Script.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Script.swift; sourceTree = "<group>"; };
+		F745B0912EC5C8F40027F9EC /* SegWit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegWit.swift; sourceTree = "<group>"; };
+		F745B0922EC5C8F40027F9EC /* UTXO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTXO.swift; sourceTree = "<group>"; };
+		F745B0982EC5CA690027F9EC /* PoolHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoolHostView.swift; sourceTree = "<group>"; };
+		F745B09A2EC633140027F9EC /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		F745B09C2EC637630027F9EC /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Media.xcassets; sourceTree = "<group>"; };
+		F745B09E2EC63ADB0027F9EC /* ChatManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatManager.swift; sourceTree = "<group>"; };
+		F745B0A02EC63B390027F9EC /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		F745B0A32EC8DF180027F9EC /* CryptoManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoManager.swift; sourceTree = "<group>"; };
+		F745B0A42EC8DF180027F9EC /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
+		F745B0A52EC8DF180027F9EC /* P2PService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PService.swift; sourceTree = "<group>"; };
+		F745B0A92EC8F8E30027F9EC /* PeerDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerDiscovery.swift; sourceTree = "<group>"; };
 		F7A70DD22EC59F14003AA9AB /* NewtonWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NewtonWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7A70DE02EC59F16003AA9AB /* NewtonWalletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NewtonWalletTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7A70DEA2EC59F16003AA9AB /* NewtonWalletUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NewtonWalletUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F7A70E142EC5AB76003AA9AB /* Block.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Block.swift; sourceTree = "<group>"; };
+		F7A70E152EC5AB76003AA9AB /* Blockchain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Blockchain.swift; sourceTree = "<group>"; };
+		F7A70E162EC5AB76003AA9AB /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
+		F7A70E172EC5AB76003AA9AB /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		F7A70E182EC5AB76003AA9AB /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
+		F7A70E192EC5AB76003AA9AB /* Wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wallet.swift; sourceTree = "<group>"; };
+		F7A70E1B2EC5AB76003AA9AB /* NewtonMiningModel_balanced.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = NewtonMiningModel_balanced.mlmodel; sourceTree = "<group>"; };
+		F7A70E1D2EC5AB76003AA9AB /* Miner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Miner.swift; sourceTree = "<group>"; };
+		F7A70E1E2EC5AB76003AA9AB /* NewtonHash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewtonHash.swift; sourceTree = "<group>"; };
+		F7A70E232EC5AB76003AA9AB /* NewtonWallet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NewtonWallet.entitlements; sourceTree = "<group>"; };
+		F7A70E2F2EC5AB86003AA9AB /* NewtonWalletApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewtonWalletApp.swift; sourceTree = "<group>"; };
+		F7A70E312EC5AB99003AA9AB /* MiningEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiningEngine.swift; sourceTree = "<group>"; };
+		F7A70E322EC5AB99003AA9AB /* WalletManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletManager.swift; sourceTree = "<group>"; };
+		F7A70E352EC5AB99003AA9AB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F7A70E362EC5AB99003AA9AB /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		F7A70E372EC5AB99003AA9AB /* MiningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiningView.swift; sourceTree = "<group>"; };
+		F7A70E382EC5AB99003AA9AB /* NetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkView.swift; sourceTree = "<group>"; };
+		F7A70E392EC5AB99003AA9AB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F7A70E3A2EC5AB99003AA9AB /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		F7A70DD42EC59F14003AA9AB /* NewtonWallet */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = NewtonWallet;
-			sourceTree = "<group>";
-		};
-		F7A70DE32EC59F16003AA9AB /* NewtonWalletTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = NewtonWalletTests;
-			sourceTree = "<group>";
-		};
-		F7A70DED2EC59F16003AA9AB /* NewtonWalletUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = NewtonWalletUITests;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		F7A70DCF2EC59F14003AA9AB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F7A70E462EC5AD00003AA9AB /* Crypto in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,10 +135,13 @@
 		F7A70DC92EC59F14003AA9AB = {
 			isa = PBXGroup;
 			children = (
-				F7A70DD42EC59F14003AA9AB /* NewtonWallet */,
-				F7A70DE32EC59F16003AA9AB /* NewtonWalletTests */,
-				F7A70DED2EC59F16003AA9AB /* NewtonWalletUITests */,
+				F7A70E332EC5AB99003AA9AB /* ViewModels */,
+				F7A70E3B2EC5AB99003AA9AB /* Views */,
+				F7A70E2F2EC5AB86003AA9AB /* NewtonWalletApp.swift */,
+				F7A70E222EC5AB76003AA9AB /* Newton */,
+				F7A70E242EC5AB76003AA9AB /* NewtonWallet */,
 				F7A70DD32EC59F14003AA9AB /* Products */,
+				F745B09C2EC637630027F9EC /* Media.xcassets */,
 			);
 			sourceTree = "<group>";
 		};
@@ -90,6 +153,101 @@
 				F7A70DEA2EC59F16003AA9AB /* NewtonWalletUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		F7A70E1A2EC5AB76003AA9AB /* NewtonCore */ = {
+			isa = PBXGroup;
+			children = (
+				F745B0A92EC8F8E30027F9EC /* PeerDiscovery.swift */,
+				F745B08E2EC5C8F40027F9EC /* Bech32.swift */,
+				F745B08F2EC5C8F40027F9EC /* DNSSeeds.swift */,
+				F745B0902EC5C8F40027F9EC /* Script.swift */,
+				F745B0912EC5C8F40027F9EC /* SegWit.swift */,
+				F745B0922EC5C8F40027F9EC /* UTXO.swift */,
+				F7A70E142EC5AB76003AA9AB /* Block.swift */,
+				F7A70E152EC5AB76003AA9AB /* Blockchain.swift */,
+				F7A70E162EC5AB76003AA9AB /* Network.swift */,
+				F7A70E172EC5AB76003AA9AB /* Storage.swift */,
+				F7A70E182EC5AB76003AA9AB /* Transaction.swift */,
+				F7A70E192EC5AB76003AA9AB /* Wallet.swift */,
+			);
+			path = NewtonCore;
+			sourceTree = "<group>";
+		};
+		F7A70E1C2EC5AB76003AA9AB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F7A70E1B2EC5AB76003AA9AB /* NewtonMiningModel_balanced.mlmodel */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F7A70E1F2EC5AB76003AA9AB /* NewtonMiner */ = {
+			isa = PBXGroup;
+			children = (
+				F7A70E1C2EC5AB76003AA9AB /* Resources */,
+				F7A70E1D2EC5AB76003AA9AB /* Miner.swift */,
+				F7A70E1E2EC5AB76003AA9AB /* NewtonHash.swift */,
+			);
+			path = NewtonMiner;
+			sourceTree = "<group>";
+		};
+		F7A70E212EC5AB76003AA9AB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F7A70E222EC5AB76003AA9AB /* Newton */ = {
+			isa = PBXGroup;
+			children = (
+				F7A70E1A2EC5AB76003AA9AB /* NewtonCore */,
+				F7A70E1F2EC5AB76003AA9AB /* NewtonMiner */,
+				F7A70E212EC5AB76003AA9AB /* Resources */,
+			);
+			path = Newton;
+			sourceTree = "<group>";
+		};
+		F7A70E242EC5AB76003AA9AB /* NewtonWallet */ = {
+			isa = PBXGroup;
+			children = (
+				F7A70E232EC5AB76003AA9AB /* NewtonWallet.entitlements */,
+			);
+			path = NewtonWallet;
+			sourceTree = "<group>";
+		};
+		F7A70E332EC5AB99003AA9AB /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F745B0A32EC8DF180027F9EC /* CryptoManager.swift */,
+				F745B0A42EC8DF180027F9EC /* NetworkManager.swift */,
+				F745B0A52EC8DF180027F9EC /* P2PService.swift */,
+				F745B09E2EC63ADB0027F9EC /* ChatManager.swift */,
+				F745B08C2EC5BB5D0027F9EC /* Mempool.swift */,
+				F745B0862EC5B8F10027F9EC /* NotificationManager.swift */,
+				F745B0872EC5B8F10027F9EC /* ThemeManager.swift */,
+				F7A70E312EC5AB99003AA9AB /* MiningEngine.swift */,
+				F7A70E322EC5AB99003AA9AB /* WalletManager.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F7A70E3B2EC5AB99003AA9AB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F745B0A02EC63B390027F9EC /* ChatView.swift */,
+				F745B09A2EC633140027F9EC /* DesignSystem.swift */,
+				F745B0982EC5CA690027F9EC /* PoolHostView.swift */,
+				F745B08A2EC5B9360027F9EC /* BlockExplorerView.swift */,
+				F7A70E352EC5AB99003AA9AB /* ContentView.swift */,
+				F7A70E362EC5AB99003AA9AB /* DashboardView.swift */,
+				F7A70E372EC5AB99003AA9AB /* MiningView.swift */,
+				F7A70E382EC5AB99003AA9AB /* NetworkView.swift */,
+				F7A70E392EC5AB99003AA9AB /* SettingsView.swift */,
+				F7A70E3A2EC5AB99003AA9AB /* WalletView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -106,9 +264,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				F7A70DD42EC59F14003AA9AB /* NewtonWallet */,
 			);
 			name = NewtonWallet;
 			packageProductDependencies = (
@@ -130,9 +285,6 @@
 			dependencies = (
 				F7A70DE22EC59F16003AA9AB /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				F7A70DE32EC59F16003AA9AB /* NewtonWalletTests */,
-			);
 			name = NewtonWalletTests;
 			packageProductDependencies = (
 			);
@@ -152,9 +304,6 @@
 			);
 			dependencies = (
 				F7A70DEC2EC59F16003AA9AB /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				F7A70DED2EC59F16003AA9AB /* NewtonWalletUITests */,
 			);
 			name = NewtonWalletUITests;
 			packageProductDependencies = (
@@ -195,6 +344,9 @@
 			);
 			mainGroup = F7A70DC92EC59F14003AA9AB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F745B0A22EC63DAE0027F9EC /* XCRemoteSwiftPackageReference "swift-crypto" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F7A70DD32EC59F14003AA9AB /* Products */;
 			projectDirPath = "";
@@ -212,6 +364,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F745B09D2EC637630027F9EC /* Media.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,6 +389,41 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F745B09B2EC633140027F9EC /* DesignSystem.swift in Sources */,
+				F7A70E302EC5AB86003AA9AB /* NewtonWalletApp.swift in Sources */,
+				F7A70E252EC5AB76003AA9AB /* Transaction.swift in Sources */,
+				F7A70E272EC5AB76003AA9AB /* Block.swift in Sources */,
+				F745B08B2EC5B9360027F9EC /* BlockExplorerView.swift in Sources */,
+				F7A70E282EC5AB76003AA9AB /* Wallet.swift in Sources */,
+				F7A70E292EC5AB76003AA9AB /* NewtonMiningModel_balanced.mlmodel in Sources */,
+				F7A70E2A2EC5AB76003AA9AB /* NewtonHash.swift in Sources */,
+				F7A70E3C2EC5AB99003AA9AB /* MiningEngine.swift in Sources */,
+				F745B0992EC5CA690027F9EC /* PoolHostView.swift in Sources */,
+				F7A70E3D2EC5AB99003AA9AB /* MiningView.swift in Sources */,
+				F7A70E3E2EC5AB99003AA9AB /* WalletView.swift in Sources */,
+				F745B0A62EC8DF180027F9EC /* NetworkManager.swift in Sources */,
+				F745B0A72EC8DF180027F9EC /* P2PService.swift in Sources */,
+				F745B0A82EC8DF180027F9EC /* CryptoManager.swift in Sources */,
+				F7A70E3F2EC5AB99003AA9AB /* NetworkView.swift in Sources */,
+				F7A70E402EC5AB99003AA9AB /* SettingsView.swift in Sources */,
+				F7A70E412EC5AB99003AA9AB /* ContentView.swift in Sources */,
+				F745B09F2EC63ADB0027F9EC /* ChatManager.swift in Sources */,
+				F745B0882EC5B8F10027F9EC /* NotificationManager.swift in Sources */,
+				F745B0892EC5B8F10027F9EC /* ThemeManager.swift in Sources */,
+				F7A70E432EC5AB99003AA9AB /* WalletManager.swift in Sources */,
+				F745B0932EC5C8F40027F9EC /* Script.swift in Sources */,
+				F745B0AA2EC8F8E30027F9EC /* PeerDiscovery.swift in Sources */,
+				F745B0A12EC63B390027F9EC /* ChatView.swift in Sources */,
+				F745B0942EC5C8F40027F9EC /* DNSSeeds.swift in Sources */,
+				F745B0952EC5C8F40027F9EC /* UTXO.swift in Sources */,
+				F745B0962EC5C8F40027F9EC /* Bech32.swift in Sources */,
+				F745B0972EC5C8F40027F9EC /* SegWit.swift in Sources */,
+				F7A70E442EC5AB99003AA9AB /* DashboardView.swift in Sources */,
+				F745B08D2EC5BB5D0027F9EC /* Mempool.swift in Sources */,
+				F7A70E2B2EC5AB76003AA9AB /* Network.swift in Sources */,
+				F7A70E2C2EC5AB76003AA9AB /* Storage.swift in Sources */,
+				F7A70E2D2EC5AB76003AA9AB /* Miner.swift in Sources */,
+				F7A70E2E2EC5AB76003AA9AB /* Blockchain.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -391,9 +579,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = NewtonWallet/NewtonWallet.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = P2WX9D4GH9;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -414,6 +604,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.magna.NewtonWallet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
@@ -430,9 +621,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = NewtonWallet/NewtonWallet.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = P2WX9D4GH9;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -453,6 +646,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.magna.NewtonWallet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
@@ -593,6 +787,33 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F745B0A22EC63DAE0027F9EC /* XCRemoteSwiftPackageReference "swift-crypto" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-crypto.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.1.0;
+			};
+		};
+		F7A70E452EC5AC8F003AA9AB /* XCRemoteSwiftPackageReference "swift-crypto" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-crypto.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F7A70E472EC5AD00003AA9AB /* Crypto */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F7A70E452EC5AC8F003AA9AB /* XCRemoteSwiftPackageReference "swift-crypto" */;
+			productName = Crypto;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F7A70DCA2EC59F14003AA9AB /* Project object */;
 }

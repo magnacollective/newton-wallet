@@ -1,0 +1,83 @@
+{
+  "dnsSeeds": {
+    "mainnet": {
+      "domains": [
+        {
+          "domain": "seed.newtoncoin.io",
+          "ip": "45.79.143.25",
+          "port": 8333,
+          "location": "US East",
+          "operator": "Newton Foundation"
+        },
+        {
+          "domain": "seed1.newtoncoin.io",
+          "ip": "104.200.29.15",
+          "port": 8333,
+          "location": "US West",
+          "operator": "Newton Foundation"
+        },
+        {
+          "domain": "seed2.newtoncoin.io",
+          "ip": "192.81.221.45",
+          "port": 8333,
+          "location": "Europe",
+          "operator": "Newton Foundation"
+        },
+        {
+          "domain": "seed3.newtoncoin.io",
+          "ip": "TBD",
+          "port": 8333,
+          "location": "Asia",
+          "operator": "Newton Foundation"
+        }
+      ],
+      "fallbackSeeds": [
+        "45.79.143.25:8333",
+        "104.200.29.15:8333",
+        "192.81.221.45:8333"
+      ]
+    },
+    "testnet": {
+      "domains": [
+        {
+          "domain": "testnet-seed.newtoncoin.io",
+          "ip": "127.0.0.1",
+          "port": 18333,
+          "location": "Local",
+          "operator": "Newton Foundation"
+        }
+      ],
+      "fallbackSeeds": [
+        "testnet-seed.newtoncoin.io:18333",
+        "127.0.0.1:18333"
+      ]
+    }
+  },
+  "dnsSeedDaemon": {
+    "enabled": true,
+    "updateInterval": 60,
+    "maxPeersToReturn": 10,
+    "minPeerUptime": 3600,
+    "peerValidation": {
+      "checkConnectivity": true,
+      "checkBlockHeight": true,
+      "checkProtocolVersion": true
+    }
+  },
+  "monitoring": {
+    "prometheusPort": 9100,
+    "healthCheckInterval": 30,
+    "alerts": {
+      "seedDown": {
+        "enabled": true,
+        "threshold": 2,
+        "notification": "email,slack"
+      },
+      "lowPeerCount": {
+        "enabled": true,
+        "threshold": 3,
+        "notification": "email"
+      }
+    }
+  }
+}
